@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeet Patel</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Jeetkumar (Jeet) Patel: M.S. Finance and M.S. Business Analytics at UIC (May 2027). Finance operations, AI agents that show their work, and the projects behind them.">
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url("assets/fonts/bsd-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url("assets/fonts/bsd-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/newsreader.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/newsreader-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+
+:root{
+  /* Lake & ledger: Chicago's own typeface and flag colors, set out like a statement of account.
+     Layout: a left rail of section titles, a right column of entries; the one loud moment is the license plate. */
+  --mist:#EEF3F6;   /* page */
+  --ink:#0F1E33;    /* text, rules that matter */
+  --slate:#4F6173;  /* secondary text */
+  --lake:#1C6FB0;   /* links, data marks */
+  --sky:#A9D6F0;    /* Chicago flag stripes */
+  --star:#D7262E;   /* used once: the plate's seal */
+  --paper:#FFFFFF;
+  --rule:#C6D2DC;
+  --other:#71879C;
+  --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed","Helvetica Neue",sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--body);font-size:1.1875rem;line-height:1.6;font-optical-sizing:auto}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--lake);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--lake);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);line-height:.95;margin:0;text-wrap:balance}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px}
+.skip:focus{left:16px;z-index:10}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--mist) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar .me{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+.bar nav{display:flex;gap:22px;flex-wrap:wrap}
+.bar nav a{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.bar nav a:hover{color:var(--lake)}
+
+/* hero */
+.hero{max-width:1180px;margin:0 auto;padding:56px 24px 64px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:start}
+.hero h1{font-weight:800;font-size:clamp(4.2rem,11vw,9rem);letter-spacing:-.005em;line-height:.82}
+.lede{font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.45;margin-top:22px;max-width:34ch}
+.hero .facts{color:var(--slate);margin-top:26px;max-width:52ch;font-size:1.06rem}
+.links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:22px;align-items:center}
+.btn{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:.01em;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;border-radius:3px;background:transparent;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--lake);border-color:var(--lake)}
+.mail{color:var(--slate);font-size:1rem}
+.portrait{margin:0}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:4px}
+.portrait figcaption{font-size:.95rem;color:var(--slate);margin-top:10px}
+
+/* the plate */
+.plate-wrap{margin-top:34px;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center}
+.plate{position:relative;width:min(100%,25rem);aspect-ratio:2/1;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px 18px;display:grid;grid-template-rows:auto 1fr auto;box-shadow:0 1px 0 var(--ink),0 14px 30px -18px rgba(15,30,51,.45);overflow:hidden}
+.plate::before,.plate::after{content:"";position:absolute;left:0;right:0;height:7px;background:var(--sky)}
+.plate::before{top:30px}
+.plate::after{bottom:30px}
+.plate-top,.plate-bottom{display:flex;justify-content:space-between;font-family:var(--display);font-weight:600;font-size:.95rem;letter-spacing:.06em;color:var(--slate)}
+.plate-bottom{justify-content:center;font-family:var(--body);font-style:italic;letter-spacing:0;font-size:.95rem}
+.plate-chars{display:flex;justify-content:center;align-items:center;gap:.02em;font-family:var(--display);font-weight:800;font-size:clamp(3.1rem,8.5vw,5rem);line-height:1;color:var(--ink);letter-spacing:.03em}
+.plate-chars .sp{width:.35em}
+.seal{position:absolute;right:12px;top:40px;width:12px;height:12px;border-radius:50%;background:var(--star)}
+@keyframes stamp{from{transform:translateY(-.25em) scale(1.08);opacity:.2}to{transform:none;opacity:1}}
+.plate-chars span.go{animation:stamp .32s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.plate-chars span.go{animation:none}}
+.workings{flex:1 1 15rem;min-width:15rem}
+.workings p{font-style:italic;font-size:1.15rem;line-height:1.45;min-height:3.2em}
+.workings button{margin-top:10px}
+
+/* sections */
+.sec{border-top:1px solid var(--rule)}
+.sec-in{max-width:1180px;margin:0 auto;padding:72px 24px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px}
+.rail h2{font-weight:600;font-size:2.1rem;position:sticky;top:86px}
+.rail p{color:var(--slate);font-size:1rem;margin-top:10px;max-width:16ch;position:sticky;top:130px}
+.body{min-width:0}
+.prose p+p{margin-top:14px}
+.prose{max-width:66ch}
+
+/* statement */
+.doc{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:28px 32px 26px;max-width:760px}
+.doc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.doc-head h3{font-weight:800;font-size:1.7rem}
+.doc-head span{color:var(--slate);font-size:1rem}
+.ledger{margin:6px 0 0;padding:0}
+.ledger div{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dotted var(--rule)}
+.ledger dt{flex:0 1 auto}
+.ledger .lead{flex:1 1 2rem;border-bottom:2px dotted #9fb0bf;transform:translateY(-5px);min-width:1.5rem}
+.ledger dd{margin:0;font-family:var(--display);font-weight:800;font-size:1.55rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ledger .total{border-bottom:none;border-top:2px solid var(--ink);margin-top:6px;padding-top:12px}
+.ledger .total dd{border-bottom:4px double var(--ink);padding-bottom:2px}
+.doc-foot{margin-top:14px;font-size:.95rem;color:var(--slate)}
+
+/* case studies */
+.case+.case{margin-top:88px;padding-top:72px;border-top:1px dashed var(--rule)}
+.case h3{font-weight:800;font-size:clamp(3rem,6vw,4.6rem)}
+.case .sub{font-size:1.45rem;line-height:1.35;margin-top:10px;max-width:36ch}
+.meta{margin-top:16px;color:var(--slate);font-size:1rem;display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta b{color:var(--ink);font-weight:600}
+.award{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--display);font-weight:600;font-size:1.2rem;border:2px solid var(--ink);border-radius:999px;padding:4px 14px 4px 10px;background:var(--paper)}
+.award i{width:10px;height:10px;border-radius:50%;background:var(--star);display:inline-block}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:40px;margin-top:36px;align-items:start}
+h4{font-family:var(--display);font-weight:600;font-size:1.45rem;margin:26px 0 6px;line-height:1.1}
+.split h4:first-child,.prose h4:first-child{margin-top:0}
+.parts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.parts li{padding-left:16px;border-left:3px solid var(--sky)}
+.parts b{font-weight:600}
+figure{margin:0}
+.fig img{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:14px;width:100%}
+.fig figcaption{font-size:.95rem;color:var(--slate);margin-top:8px}
+
+/* results */
+.results{margin-top:40px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:28px 32px}
+.results-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline}
+.results-head h4{margin:0;font-size:1.7rem}
+.big{font-family:var(--display);font-weight:800;font-size:3.2rem;line-height:1}
+.big small{font-size:1.3rem;font-weight:600;color:var(--slate);margin-left:6px}
+.charts{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;margin-top:22px}
+.chart h5{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:0 0 12px}
+.brow{display:grid;grid-template-columns:5.2rem minmax(0,1fr) 7.6rem;gap:12px;align-items:center;margin-bottom:12px;font-size:1rem}
+.brow .lab{color:var(--ink)}
+.brow .lab small{display:block;color:var(--slate);font-size:.85rem;line-height:1.2}
+.track{height:18px;background:#E2E9EF;border-radius:0 4px 4px 0;position:relative}
+.fill{height:100%;background:var(--lake);border-radius:0 4px 4px 0}
+.brow .val{font-variant-numeric:tabular-nums;text-align:right}
+.split-bar{display:flex;gap:2px;height:26px;margin-top:4px}
+.split-bar span{display:block;height:100%}
+.split-bar .t{background:var(--lake);border-radius:0}
+.split-bar .o{background:var(--other);border-radius:0 4px 4px 0}
+.keys{display:grid;gap:6px;margin-top:12px;font-size:1rem}
+.keys div{display:flex;gap:8px;align-items:baseline}
+.sw{width:12px;height:12px;border-radius:2px;flex:none;transform:translateY(1px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.stats div{font-size:1rem;color:var(--slate)}
+.stats b{display:block;font-family:var(--display);font-weight:800;font-size:2rem;color:var(--ink);line-height:1.05}
+.caveat{margin-top:18px;font-size:.98rem;color:var(--slate);max-width:70ch}
+.video{margin-top:40px}
+.video video{width:100%;border-radius:4px;border:1px solid var(--rule);background:var(--ink)}
+.video figcaption{font-size:.95rem;color:var(--slate);margin-top:8px}
+
+/* experience */
+.job+.job{margin-top:44px;padding-top:40px;border-top:1px dashed var(--rule)}
+.job-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.job h3{font-weight:800;font-size:2.15rem}
+.when{font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--slate);white-space:nowrap}
+.org{color:var(--slate);margin-top:4px;font-size:1.05rem}
+.ticks{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:70ch}
+.ticks li{position:relative;padding-left:22px}
+.ticks li::before{content:"";position:absolute;left:2px;top:.68em;width:9px;height:2px;background:var(--lake)}
+blockquote{margin:18px 0 0;padding:14px 18px;border-left:4px solid var(--sky);background:var(--paper);max-width:66ch;font-style:italic}
+blockquote footer{font-style:normal;color:var(--slate);font-size:.95rem;margin-top:6px}
+.also{margin-top:40px;padding-top:28px;border-top:1px dashed var(--rule);display:grid;gap:14px;max-width:70ch}
+.also b{font-weight:600}
+
+/* path */
+.path{list-style:none;margin:0;padding:0;position:relative;max-width:760px}
+.path::before{content:"";position:absolute;left:7.25rem;top:6px;bottom:6px;width:2px;background:var(--sky)}
+.path li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:2rem;padding:10px 0;position:relative}
+.path li::after{content:"";position:absolute;left:calc(7.25rem - 5px);top:20px;width:12px;height:12px;border-radius:50%;background:var(--mist);border:2px solid var(--lake)}
+.path .yr{font-family:var(--display);font-weight:800;font-size:1.35rem;text-align:right;line-height:1.5}
+.path li.now::after{background:var(--lake)}
+
+/* skills */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.grid3 h4{margin-top:0}
+.grid3 p{font-size:1.05rem}
+.edu{margin-top:48px;display:grid;gap:28px;max-width:800px}
+.edu h3{font-weight:800;font-size:1.9rem}
+.edu .org{margin-top:2px}
+.courses{margin-top:10px;font-size:1.02rem;max-width:72ch}
+
+/* life */
+.life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+.life .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.life .ph figcaption{font-size:.95rem;color:var(--slate);margin-top:8px}
+.life .txt h4:first-child{margin-top:0}
+.life .txt p{max-width:60ch}
+.life .wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-top:28px;border-top:1px dashed var(--rule)}
+.life .wide h4{margin-top:0}
+.life .wide p{font-size:1.05rem}
+
+/* contact */
+.contact{max-width:1180px;margin:0 auto;padding:80px 24px 56px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+.contact h2{font-weight:800;font-size:clamp(3.2rem,8vw,6.5rem);line-height:.85}
+.contact p{margin-top:18px;max-width:46ch;font-size:1.25rem}
+.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:1.1rem}
+.contact ul span{display:block;color:var(--slate);font-size:.95rem}
+footer.site{border-top:1px solid var(--rule)}
+footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(--slate);font-size:.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:36px}
+  .portrait{max-width:420px}
+  .split,.charts{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .life .wide{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .sec-in{grid-template-columns:1fr;gap:18px;padding:56px 20px}
+  .rail h2,.rail p{position:static}
+  .rail p{max-width:none}
+  .bar nav{gap:14px}
+  .bar nav a.opt{display:none}
+}
+@media (max-width:620px){
+  body{font-size:1.09rem}
+  .hero{padding:36px 18px 48px}
+  .bar-in{padding:10px 18px}
+  .doc,.results{padding:20px 18px}
+  .grid3,.life,.life .wide,.stats{grid-template-columns:1fr}
+  .brow{grid-template-columns:4.4rem minmax(0,1fr) 6.6rem;gap:8px;font-size:.95rem}
+  .path::before{left:4.9rem}
+  .path li{grid-template-columns:4.2rem minmax(0,1fr);gap:1.6rem}
+  .path li::after{left:calc(4.9rem - 5px)}
+  .path .yr{font-size:1.15rem}
+  .ledger dt{font-size:1rem}
+  .ledger dd{font-size:1.3rem}
+  .contact{padding:56px 18px 40px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="me" href="#top">Jeet Patel</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a class="opt" href="#path">Path</a>
+      <a class="opt" href="#life">Off the clock</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <h1 id="name">Jeet Patel</h1>
+      <p class="lede">I can't pass a license plate without doing math on it. That habit took me from computer science in India to finance operations at UIC, a finance degree, and AI agents that show their work.</p>
+
+      <div class="plate-wrap">
+        <div class="plate" role="img" id="plate" aria-label="License plate reading JP 2027">
+          <div class="plate-top" aria-hidden="true"><span>CHICAGO, IL</span><span>CLASS OF 2027</span></div>
+          <div class="plate-chars" id="plateChars" aria-hidden="true"><span>J</span><span>P</span><span class="sp"></span><span>2</span><span>0</span><span>2</span><span>7</span></div>
+          <div class="plate-bottom" aria-hidden="true">Land of numbers</div>
+          <i class="seal" aria-hidden="true"></i>
+        </div>
+        <div class="workings">
+          <p id="workings" aria-live="polite">2027 is a prime number. Fitting for the year I graduate.</p>
+          <button class="btn" id="newPlate" type="button">Try another plate</button>
+        </div>
+      </div>
+
+      <p class="facts">I'm finishing a joint M.S. in Finance and M.S. in Business Analytics at the University of Illinois Chicago (May 2027) while managing financial records for UIC's construction projects. I'm looking for full-time roles from mid-2027 in AI and analytics for financial services.</p>
+      <div class="links">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn" href="https://www.linkedin.com/in/jjeetpatell">LinkedIn</a>
+        <a class="btn" href="mailto:jeet141002@gmail.com">Email me</a>
+        <span class="mail">jeet141002@gmail.com</span>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="assets/img/jeet.jpg" width="960" height="1285" alt="Jeet Patel in a navy blazer and white shirt, standing outside on a campus walkway">
+    </figure>
+  </section>
+
+  <section class="sec" id="statement" aria-labelledby="statement-h">
+    <div class="sec-in">
+      <div class="rail"><h2 id="statement-h">At a glance</h2><p>Set out the way I spend my days: as a statement.</p></div>
+      <div class="body">
+        <div class="doc">
+          <div class="doc-head"><h3>Statement of record</h3><span>As of November 2026</span></div>
+          <dl class="ledger">
+            <div><dt>UIC construction projects whose financial records I maintain</dt><span class="lead" aria-hidden="true"></span><dd>200+</dd></div>
+            <div><dt>Smallest discrepancy I flag</dt><span class="lead" aria-hidden="true"></span><dd>$0.01</dd></div>
+            <div><dt>Live-website tasks our Orion agent completed</dt><span class="lead" aria-hidden="true"></span><dd>21 of 35</dd></div>
+            <div><dt>Poster Presentation Competition, UIC</dt><span class="lead" aria-hidden="true"></span><dd>Winner</dd></div>
+            <div><dt>PSPM Student of the Year</dt><span class="lead" aria-hidden="true"></span><dd>2025</dd></div>
+            <div><dt>Graduate GPA</dt><span class="lead" aria-hidden="true"></span><dd>3.86 / 4.00</dd></div>
+            <div class="total"><dt><b>Graduating, M.S. Finance and M.S. Business Analytics</b></dt><span class="lead" aria-hidden="true"></span><dd>May 2027</dd></div>
+          </dl>
+          <p class="doc-foot">Orion and Clawback were team projects; the details below say what I did.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <div class="sec-in">
+      <div class="rail"><h2 id="work-h">Work</h2><p>Two projects from 2026, one technical and one commercial.</p></div>
+      <div class="body">
+
+        <article class="case" id="orion" aria-labelledby="orion-h">
+          <h3 id="orion-h">Orion</h3>
+          <p class="sub">A web-browsing AI agent that carries out plain-English requests on live websites, explains every step, and stops to ask a person when it should.</p>
+          <div class="meta"><span><b>Industry capstone</b> sponsored by CCC Intelligent Solutions</span><span><b>Team</b> of five, UIC</span><span><b>When</b> Jan to May 2026</span></div>
+          <div class="award"><i aria-hidden="true"></i>Winner, Poster Presentation Competition, UIC College of Business Administration</div>
+
+          <div class="split">
+            <div class="prose">
+              <h4>The problem</h4>
+              <p>Complex web platforms are hard to learn. Manuals, help pages and tutorial videos all sit outside the screen where the work happens, so people still have to translate the instructions into clicks themselves.</p>
+              <h4>What Orion does</h4>
+              <p>You type a request. Orion looks at the live page, decides the next action, carries it out in a real browser, and looks again. It narrates its reasoning as it goes, and it hands control back to a person for CAPTCHAs, logins, unclear instructions or anything sensitive.</p>
+              <h4>How it works</h4>
+              <ul class="parts">
+                <li><b>Orchestration.</b> A stateful LangGraph loop (observe, decide, act, update) that tracks the URL, action history, page readiness and interruption state.</li>
+                <li><b>Grounding.</b> Set-of-Mark screenshots, with numbered labels on clickable elements, plus page text and URL, refreshed after every action so Claude Sonnet targets the right element.</li>
+                <li><b>Execution.</b> Playwright drives a real browser on live, dynamic websites.</li>
+                <li><b>Oversight.</b> Human-in-the-loop interrupts pause and resume without losing state. Logs, screenshots and narration leave a full record of what the agent did and why.</li>
+              </ul>
+              <h4>My part</h4>
+              <p>I built the page-readiness Wait mechanism, which checks that elements are actually present before each click, keystroke or screenshot, and I worked on the LangGraph workflow and the human-in-the-loop interrupts. I'm also a co-author of the project's technical paper (unpublished).</p>
+            </div>
+            <figure class="fig">
+              <img src="assets/img/orion-architecture.png" width="639" height="592" alt="Flow diagram: user input goes to the LangGraph agent node running Claude Sonnet. If the response contains tool calls, the tools node runs Playwright and the wait mechanism, captures the Set-of-Mark visual state and element map, and returns a tool message to the agent. A human-in-the-loop panel and a CAPTCHA or login check can pause the loop and resume it.">
+              <figcaption>How a request moves through Orion. The loop repeats until the task is done or a person needs to step in.</figcaption>
+            </figure>
+          </div>
+
+          <div class="results" aria-labelledby="orion-res">
+            <div class="results-head">
+              <h4 id="orion-res">How it did on live websites</h4>
+              <p class="big num">60%<small>21 of 35 tasks, Online-Mind2Web benchmark</small></p>
+            </div>
+            <div class="charts">
+              <div class="chart">
+                <h5>Tasks completed, by difficulty</h5>
+                <div class="brow" title="Easy: 14 of 23 tasks completed (60.9%)"><span class="lab">Easy<small>23 tasks</small></span><span class="track"><span class="fill" style="width:60.9%;display:block"></span></span><span class="val">14 done, 61%</span></div>
+                <div class="brow" title="Medium: 5 of 8 tasks completed (62.5%)"><span class="lab">Medium<small>8 tasks</small></span><span class="track"><span class="fill" style="width:62.5%;display:block"></span></span><span class="val">5 done, 63%</span></div>
+                <div class="brow" title="Hard: 2 of 4 tasks completed (50%)"><span class="lab">Hard<small>4 tasks</small></span><span class="track"><span class="fill" style="width:50%;display:block"></span></span><span class="val">2 done, 50%</span></div>
+              </div>
+              <div class="chart">
+                <h5>Why the other 14 failed</h5>
+                <div class="split-bar" role="img" aria-label="Of 14 failed tasks, 8 failed on page timing and 6 for other reasons">
+                  <span class="t" style="width:57.1%" title="Page timing: 8 of 14 failures"></span>
+                  <span class="o" style="width:42.9%" title="Other causes: 6 of 14 failures"></span>
+                </div>
+                <div class="keys">
+                  <div><span class="sw" style="background:var(--lake)"></span><span><b class="num">8</b> page timing: the agent acted before the page was ready</span></div>
+                  <div><span class="sw" style="background:var(--other)"></span><span><b class="num">6</b> other causes</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="stats">
+              <div><b class="num">88.8 s</b>average time per task, against a 180 s timeout</div>
+              <div><b class="num">13.5 vs 5.6</b>steps per task, Orion against a person. It checks the page after every action, which costs speed on easy tasks.</div>
+            </div>
+            <p class="caveat">35 tasks is a small sample, so I read 60% as a starting point, not a ranking. The useful finding was why tasks failed: mostly page timing rather than the model's reasoning. That's what led to the Wait mechanism, and it's why I think reliable agents are as much an engineering problem as a model problem.</p>
+          </div>
+
+          <figure class="video">
+            <video controls preload="none" playsinline poster="assets/img/orion-demo-poster.jpg">
+              <source src="assets/video/orion-demo.mp4" type="video/mp4">
+              Your browser can't play this video.
+            </video>
+            <figcaption>Demo, 3½ minutes. Orion finds Voyager 1&rsquo;s launch details on Wikipedia, pulls LinkedIn data engineer jobs posted in the last two hours and flags that more results need a sign-in, then looks up Amazon SQS limits in the AWS documentation. Each step is narrated in the terminal on the right.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case" id="clawback" aria-labelledby="claw-h">
+          <h3 id="claw-h">Clawback</h3>
+          <p class="sub">A venture concept that catches late-delivery refunds before the carriers' dispute windows close.</p>
+          <div class="meta"><span><b>Course</b> Entrepreneurship with AI, UIC</span><span><b>Team</b> of four</span><span><b>When</b> Jan to May 2026</span></div>
+
+          <div class="split">
+            <div class="prose">
+              <h4>The problem</h4>
+              <p>UPS and FedEx refund shipping charges on guaranteed services when a package arrives late, but the claim has to be filed within about 15 days. Lean e-commerce finance teams rarely have the time or the tools to spot those deliveries, so the money quietly expires.</p>
+              <h4>The pivot</h4>
+              <p>We started with a broad freight-and-customs audit platform. We used AI as a critic to stress-test four ideas, and it took the broad one apart. We narrowed to one sharp wedge: enforcing SLA refunds before the deadline.</p>
+              <h4>Rules, not a language model, for the money</h4>
+              <p>AI helped turn the UPS and FedEx service guides into rule tables: claim windows, which services qualify, peak-season suspensions and contract overrides. The product itself runs on those explicit rules, with a person reviewing edge cases. No language model decides who is owed money.</p>
+              <h4>The numbers</h4>
+              <p>A hybrid price of $1,000 a month plus 15 to 20 percent of recovered refunds, with a $13,000 minimum annual contract value. Discovery (more than 90 targeted emails and structured interviews with logistics managers) moved our target up to shippers with $10M to $75M in revenue and $2M or more in parcel spend. I contributed to this unit-economics modeling.</p>
+              <h4>What I'd test next</h4>
+              <p>Both carriers currently guarantee only some services, mostly express air, so the refundable pool is smaller than a first model suggests. The next step would be measuring actual recovery on real invoices.</p>
+            </div>
+            <div>
+              <figure class="fig">
+                <img src="assets/img/clawback-prototype.jpg" width="1835" height="615" alt="Prototype dashboard titled Deadline-Enforced Parcel Refund Enforcement, showing 11 SLA-eligible shipments, $2,049.15 in refunds inside dispute windows, a pricing milestone card and a recovered total of $0.00">
+                <figcaption>The working prototype: upload a shipments CSV, and it flags eligible late deliveries, starts a countdown on each dispute window and drafts a claim packet. It runs entirely in the browser, so shipment data never leaves your machine.</figcaption>
+              </figure>
+              <p style="margin-top:16px"><a href="https://parcel-refund-demo.vercel.app">Open the live prototype</a></p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="exp-h">
+    <div class="sec-in">
+      <div class="rail"><h2 id="exp-h">Experience</h2></div>
+      <div class="body">
+        <article class="job">
+          <div class="job-head"><h3>Graduate Research Assistant, Business Services</h3><span class="when">Dec 2024 to now</span></div>
+          <p class="org">Planning, Sustainability and Project Management (PSPM), Office of the Vice Chancellor for Administrative Services, University of Illinois Chicago</p>
+          <ul class="ticks">
+            <li>Maintain financial records for 200+ capital construction and renovation projects.</li>
+            <li>Review and process contracts, purchase orders, invoices, change orders and work orders, checking each against the contract and budget before payment.</li>
+            <li>Reconcile project spending against budgets and contracts, catching discrepancies down to the cent and resolving them with project managers, contractors and vendors.</li>
+            <li>Prepare the financial records for project closeouts.</li>
+            <li>Serve as the department's primary point of contact for a vendor, handling invoice issues across several projects.</li>
+            <li>Built Preset dashboards and SharePoint trackers to monitor financial documents.</li>
+          </ul>
+          <blockquote>"In recognition for excellence in all aspects of job performance, personal effort that exceeded expectations, and achievement of individual goals over the course of the entire year."<footer>2025 Student of the Year citation, Planning, Sustainability and Project Management</footer></blockquote>
+        </article>
+        <article class="job">
+          <div class="job-head"><h3>Data Analyst Intern</h3><span class="when">Jul to Aug 2023</span></div>
+          <p class="org">BrainyBeam Technologies Pvt. Ltd., Ahmedabad, India</p>
+          <ul class="ticks">
+            <li>Built a classification model in Python to predict which bank customers would respond to a marketing campaign, using demographics and past campaign history.</li>
+            <li>Segmented customers to find the groups with the highest predicted response, so campaigns could target likely responders instead of calling everyone.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head"><h3>Tech Intern</h3><span class="when">Dec 2022 to Apr 2023</span></div>
+          <p class="org">priceSeries, California (remote)</p>
+          <ul class="ticks">
+            <li>Built the data layer for a team-developed network scanner, parsing raw JSON scan results into structured data the interface could display.</li>
+            <li>Integrated front-end components that visualized network status for monitoring.</li>
+          </ul>
+        </article>
+        <div class="also">
+          <p><b>TCS Campus Ambassador</b>, Tata Consultancy Services, Jul 2023 to May 2024. Represented TCS on campus and coordinated its outreach to students.</p>
+          <p><b>Chief Igniter, Unstop Igniters Club</b>, ITM (SLS) Baroda University, Dec 2021 to May 2023. Started the campus chapter of Unstop, India's student-competition platform, and recruited and led a team of 10.</p>
+          <p><b>Mentor</b>, Erie Neighborhood House, Chicago, Sep to Dec 2025. Coached a student one-on-one on study habits, coursework and scholarship applications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="path" aria-labelledby="path-h">
+    <div class="sec-in">
+      <div class="rail"><h2 id="path-h">How I got here</h2></div>
+      <div class="body">
+        <ol class="path">
+          <li><span class="yr">2020</span><p>Started a B.Tech in Computer Science and Engineering at ITM (SLS) Baroda University in Vadodara, Gujarat.</p></li>
+          <li><span class="yr">2022–23</span><p>First industry work: a remote tech internship with priceSeries, then a data analyst internship at BrainyBeam, building a model for bank marketing.</p></li>
+          <li><span class="yr">2024</span><p>Graduated in May, then moved to Chicago in August for an M.S. in Business Analytics at UIC.</p></li>
+          <li><span class="yr">Dec 2024</span><p>Joined PSPM's Business Services team. Working with budgets, contracts and invoices every day is why I added an M.S. in Finance to my degree.</p></li>
+          <li><span class="yr">2025</span><p>Named PSPM's Student of the Year.</p></li>
+          <li><span class="yr">2026</span><p>Built Orion with a team of five for CCC Intelligent Solutions and won UIC's poster competition with it. Co-founded Clawback in Entrepreneurship with AI.</p></li>
+          <li class="now"><span class="yr">2027</span><p>Graduating in May with both master's degrees, and looking for my first full-time role.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="skills" aria-labelledby="skills-h">
+    <div class="sec-in">
+      <div class="rail"><h2 id="skills-h">Skills and education</h2></div>
+      <div class="body">
+        <div class="grid3">
+          <div><h4>Build</h4><p>Python, SQL, and LLM agent development with LangGraph, Playwright and the Claude API, including human-in-the-loop controls.</p></div>
+          <div><h4>Analyze</h4><p>Data analysis, forecasting, and dashboards in Tableau and Preset. Microsoft Excel for modeling and tracking.</p></div>
+          <div><h4>Finance</h4><p>Financial analysis, equity research, portfolio analysis and reconciliation. Preparing for CFA Level I.</p></div>
+        </div>
+        <div class="edu">
+          <div>
+            <div class="job-head"><h3>University of Illinois Chicago</h3><span class="when">Expected May 2027</span></div>
+            <p class="org">M.S. in Finance and M.S. in Business Analytics, joint degree. GPA 3.86 / 4.00.</p>
+            <p class="courses">Coursework includes Valuation and 3-Statement Models, Investments, Applied Equity Investment Management, Risk Management in Financial Services, Machine Learning and Statistical Methods, Advanced Text Analytics, Advanced Database Management and Optimization for Analytics.</p>
+          </div>
+          <div>
+            <div class="job-head"><h3>ITM (SLS) Baroda University</h3><span class="when">2020 to 2024</span></div>
+            <p class="org">B.Tech in Computer Science and Engineering, Vadodara, Gujarat, India</p>
+          </div>
+          <p class="courses">Languages: English, Hindi and Gujarati.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="life" aria-labelledby="life-h">
+    <div class="sec-in">
+      <div class="rail"><h2 id="life-h">Off the clock</h2></div>
+      <div class="body">
+        <div class="life">
+          <figure class="ph">
+            <img src="assets/img/badminton.jpg" width="900" height="1458" alt="Jeet on an indoor court holding up a light blue champion's T-shirt that reads I came to play, I left a champion" loading="lazy">
+            <figcaption>The shirt says it: I came to play, I left a champion.</figcaption>
+          </figure>
+          <div class="txt">
+            <h4>Badminton</h4>
+            <p>I play competitive badminton. I won the mixed doubles at the UIUC Spring Open in 2026 and the UIC intramural singles title in October 2026, and I've played for UIC's team at the Aeroplane Eastern Collegiate Team Badminton Tournament against schools across the Midwest.</p>
+            <h4>Reading, then investing</h4>
+            <p>When I started reading seriously, I got through about 25 books in the first year, mostly on business and personal growth. One was about investing. Soon after, I opened a brokerage account and started researching stocks. I still track every position, and every personal expense, in Excel.</p>
+          </div>
+          <div class="wide">
+            <div><h4>Mentoring</h4><p>At Erie Neighborhood House I worked one-on-one with a student on study habits, homework, exams and scholarship applications.</p></div>
+            <div><h4>The marathon</h4><p>I was up at 4 a.m. to hand out water to Chicago Marathon runners. By the end of the morning I'd set a goal to run it myself in 2028.</p></div>
+            <div><h4>Weekends</h4><p>Most weekends I'm driving somewhere in Wisconsin, Iowa, Michigan or Indiana to hike, explore or try a new kind of food.</p></div>
+          </div>
+          <figure class="ph" style="grid-column:1/-1">
+            <img src="assets/img/hike.jpg" width="900" height="1200" alt="Jeet seen from behind, standing on a rocky outcrop above a wooded valley and a lake" loading="lazy" style="aspect-ratio:16/9;object-position:50% 60%">
+            <figcaption>A weekend overlook in the Midwest.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="contact-h">
+    <div class="contact">
+      <div>
+        <h2 id="contact-h">Get in touch</h2>
+        <p>I'm looking for full-time roles from mid-2027 in AI and analytics for financial services, data and AI engineering, and FinTech. I'm based in Chicago.</p>
+      </div>
+      <ul>
+        <li><span>Email</span><a href="mailto:jeet141002@gmail.com">jeet141002@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/jjeetpatell">linkedin.com/in/jjeetpatell</a></li>
+        <li><span>Live prototype</span><a href="https://parcel-refund-demo.vercel.app">parcel-refund-demo.vercel.app</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div><span>Jeetkumar (Jeet) Patel, Chicago</span><span>Updated November 2026</span></div></footer>
+
+<script>
+(function(){
+  var chars=document.getElementById('plateChars');
+  var out=document.getElementById('workings');
+  var plate=document.getElementById('plate');
+  var btn=document.getElementById('newPlate');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LETTERS='ABCDEFGHJKLMNPRSTUVWXYZ';
+
+  function isPrime(n){ if(n<2) return false; if(n%2===0) return n===2; for(var i=3;i*i<=n;i+=2){ if(n%i===0) return false; } return true; }
+  function factors(n){ var f=[],d=2; while(n>1&&d*d<=n){ while(n%d===0){ f.push(d); n/=d; } d++; } if(n>1) f.push(n); return f; }
+  function digitSum(n){ return String(n).split('').reduce(function(a,c){ return a+Number(c); },0); }
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function isSquare(n){ var r=Math.round(Math.sqrt(n)); return r*r===n; }
+  function isPal(n){ var s=String(n); return s===s.split('').reverse().join(''); }
+
+  function describe(n){
+    var s=digitSum(n), parts=[];
+    if(isPrime(n)) parts.push(fmt(n)+' is a prime number.');
+    else if(isSquare(n)) parts.push(fmt(n)+' is a perfect square: '+Math.round(Math.sqrt(n))+' × '+Math.round(Math.sqrt(n))+'.');
+    else parts.push(fmt(n)+' = '+factors(n).join(' × ')+'.');
+    var tail='Its digits add to '+s;
+    if(s%9===0) tail+=', so it divides evenly by 9';
+    else if(isPrime(s)) tail+=', another prime';
+    tail+='.';
+    if(isPal(n)) tail+=' It also reads the same backwards.';
+    parts.push(tail);
+    return parts.join(' ');
+  }
+
+  function render(letters,num){
+    var text=letters+' '+num;
+    chars.innerHTML='';
+    text.split('').forEach(function(ch,i){
+      var s=document.createElement('span');
+      if(ch===' '){ s.className='sp'; }
+      else { s.textContent=ch; if(!reduce){ s.className='go'; s.style.animationDelay=(i*55)+'ms'; } }
+      chars.appendChild(s);
+    });
+    plate.setAttribute('aria-label','License plate reading '+text);
+  }
+
+  // first paint: stamp the plate already in the HTML
+  if(!reduce){ Array.prototype.forEach.call(chars.children,function(s,i){ if(s.className!=='sp'){ s.className='go'; s.style.animationDelay=(150+i*70)+'ms'; } }); }
+
+  btn.addEventListener('click',function(){
+    var n=Math.floor(1000+Math.random()*9000);
+    var k=Math.random()<.5?2:3, l='';
+    for(var i=0;i<k;i++) l+=LETTERS[Math.floor(Math.random()*LETTERS.length)];
+    render(l,n);
+    out.textContent=describe(n);
+  });
+})();
+</script>
+</body>
+</html>
