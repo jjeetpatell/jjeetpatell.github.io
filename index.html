@@ -211,6 +211,70 @@ blockquote footer{font-style:normal;color:var(--slate);font-size:.95rem;margin-t
 footer.site{border-top:1px solid var(--rule)}
 footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(--slate);font-size:.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
+/* ---------- chips, Clawback layout ---------- */
+.chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.02em;padding:3px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--slate);transition:border-color .2s ease,color .2s ease,transform .2s ease}
+.chips li:hover{border-color:var(--lake);color:var(--lake);transform:translateY(-2px)}
+.hint{color:var(--slate);font-size:.95rem}
+.workings-intro{margin-top:14px;color:var(--slate);max-width:66ch;font-size:1.02rem}
+.math .ledger{margin-top:10px}
+.ledger dd{text-align:right}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px;margin-top:44px}
+.grid2>div{padding-top:16px;border-top:2px solid var(--ink)}
+.grid2 h4{margin-top:0}
+.grid2 p{font-size:1.05rem}
+
+/* ---------- scroll progress and the current section ---------- */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lake);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.bar nav a{transition:color .2s ease}
+.bar nav a.on{color:var(--lake)}
+
+/* ---------- reveal on scroll (only when the motion class is set) ---------- */
+.motion :is(.hero>div>*,.portrait,.rail,.doc,.case>h3,.case>.sub,.case>.meta,.case>.award,.case>.chips,.split>*,.results,.video,.grid2>div,.job,.also,.grid3>div,.edu>*,.life>*,.contact>div,.contact>ul){transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.motion :is(.hero>div>*,.portrait,.rail,.doc,.case>h3,.case>.sub,.case>.meta,.case>.award,.case>.chips,.split>*,.results,.video,.grid2>div,.job,.also,.grid3>div,.edu>*,.life>*,.contact>div,.contact>ul):not(.shown){opacity:0;transform:translateY(18px)}
+
+/* the statement and the break-even table print line by line */
+.ledger>div{transition:opacity .5s ease calc(var(--i,0) * 80ms + 150ms),transform .5s ease calc(var(--i,0) * 80ms + 150ms)}
+.ledger .lead{transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 80ms + 260ms)}
+.motion :is(.doc,.results):not(.shown) .ledger>div{opacity:0;transform:translateY(8px)}
+.motion :is(.doc,.results):not(.shown) .ledger .lead{transform:translateY(-5px) scaleX(0)}
+
+/* result bars grow in */
+.fill,.split-bar span{transition:width 1.1s cubic-bezier(.2,.7,.2,1) .3s}
+.motion .results:not(.shown) .fill,.motion .results:not(.shown) .split-bar span{width:0!important}
+
+/* the timeline draws as you scroll */
+.motion .path::before{transform:scaleY(var(--draw,0));transform-origin:50% 0}
+.motion .path li{opacity:.28;transition:opacity .5s ease}
+.motion .path li.lit{opacity:1}
+.motion .path li::after{transform:scale(.35);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.motion .path li.lit::after{transform:none}
+
+/* the plate tilts toward the pointer, with a soft sheen */
+.plate{transition:transform .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.plate .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(169,214,240,.55),rgba(169,214,240,0) 55%)}
+.plate.lit .glare{opacity:1}
+
+/* ---------- custom cursor: a small square on the pointer, a ring that trails it ---------- */
+html.cursor-on,html.cursor-on a,html.cursor-on button{cursor:none}
+html.cursor-on video{cursor:auto}
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .2s ease}
+html.cursor-on .cur-dot,html.cursor-on .cur-ring{opacity:1}
+html.cur-out .cur-dot,html.cur-out .cur-ring,html.cur-hide .cur-dot,html.cur-hide .cur-ring{opacity:0}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--lake)}
+.cur-ring{width:28px;height:28px;margin:-14px 0 0 -14px;border:1.5px solid rgba(15,30,51,.36);transition:width .18s ease,height .18s ease,margin .18s ease,border-color .18s ease,background-color .18s ease,opacity .2s ease}
+.cur-ring.is-link{width:48px;height:48px;margin:-24px 0 0 -24px;border-color:var(--lake);background-color:rgba(28,111,176,.07)}
+.cur-ring.is-text{width:2px;height:26px;margin:-13px 0 0 -1px;border-width:0;background-color:rgba(15,30,51,.55)}
+.cur-dot.is-text{opacity:0!important}
+@media (hover:none),(pointer:coarse){
+  .cur-dot,.cur-ring{display:none}
+  html.cursor-on,html.cursor-on a,html.cursor-on button{cursor:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .cur-dot,.cur-ring{display:none}
+  html.cursor-on,html.cursor-on a,html.cursor-on button{cursor:auto}
+}
+
 @media (max-width:980px){
   .hero{grid-template-columns:1fr;gap:36px}
   .portrait{max-width:420px}
@@ -225,6 +289,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
   .rail p{max-width:none}
   .bar nav{gap:14px}
   .bar nav a.opt{display:none}
+  .grid2{grid-template-columns:1fr}
 }
 @media (max-width:620px){
   body{font-size:1.09rem}
@@ -242,6 +307,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
   .contact{padding:56px 18px 40px}
 }
 </style>
+<script>(function(d){try{if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.__rv)d.classList.remove('motion');},2500);}}catch(e){}})(document.documentElement);</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to my work</a>
@@ -255,8 +321,10 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
       <a class="opt" href="#path">Path</a>
       <a class="opt" href="#life">Off the clock</a>
       <a href="#contact">Contact</a>
+      <a class="opt" href="assets/Jeetkumar_Patel_Resume.pdf" target="_blank" rel="noopener">Resume&nbsp;&#8599;</a>
     </nav>
   </div>
+  <span class="progress" aria-hidden="true"></span>
 </header>
 
 <main id="top">
@@ -281,7 +349,9 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
       <p class="facts">I'm finishing a joint M.S. in Finance and M.S. in Business Analytics at the University of Illinois Chicago (May 2027) while managing financial records for UIC's construction projects. I'm looking for full-time roles from mid-2027 in AI and analytics for financial services.</p>
       <div class="links">
         <a class="btn solid" href="#work">See my work</a>
-        <a class="btn" href="https://www.linkedin.com/in/jjeetpatell">LinkedIn</a>
+        <a class="btn" href="assets/Jeetkumar_Patel_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/jjeetpatell" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/jjeetpatell" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="mailto:jeet141002@gmail.com">Email me</a>
         <span class="mail">jeet141002@gmail.com</span>
       </div>
@@ -296,14 +366,15 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
       <div class="rail"><h2 id="statement-h">At a glance</h2><p>Set out the way I spend my days: as a statement.</p></div>
       <div class="body">
         <div class="doc">
-          <div class="doc-head"><h3>Statement of record</h3><span>As of November 2026</span></div>
+          <div class="doc-head"><h3>Statement of record</h3><span>As of December 2026</span></div>
           <dl class="ledger">
-            <div><dt>UIC construction projects whose financial records I maintain</dt><span class="lead" aria-hidden="true"></span><dd>200+</dd></div>
+            <div><dt>UIC construction projects whose financial records I maintain</dt><span class="lead" aria-hidden="true"></span><dd data-count>200+</dd></div>
             <div><dt>Smallest discrepancy I flag</dt><span class="lead" aria-hidden="true"></span><dd>$0.01</dd></div>
-            <div><dt>Live-website tasks our Orion agent completed</dt><span class="lead" aria-hidden="true"></span><dd>21 of 35</dd></div>
+            <div><dt>Lowercase &ldquo;yes&rdquo; entries I leave in a Yes/No column</dt><span class="lead" aria-hidden="true"></span><dd>0</dd></div>
+            <div><dt>Live-website tasks our Orion agent completed</dt><span class="lead" aria-hidden="true"></span><dd data-count>21 of 35</dd></div>
             <div><dt>Poster Presentation Competition, UIC</dt><span class="lead" aria-hidden="true"></span><dd>Winner</dd></div>
             <div><dt>PSPM Student of the Year</dt><span class="lead" aria-hidden="true"></span><dd>2025</dd></div>
-            <div><dt>Graduate GPA</dt><span class="lead" aria-hidden="true"></span><dd>3.86 / 4.00</dd></div>
+            <div><dt>Graduate GPA</dt><span class="lead" aria-hidden="true"></span><dd data-count>3.86 / 4.00</dd></div>
             <div class="total"><dt><b>Graduating, M.S. Finance and M.S. Business Analytics</b></dt><span class="lead" aria-hidden="true"></span><dd>May 2027</dd></div>
           </dl>
           <p class="doc-foot">Orion and Clawback were team projects; the details below say what I did.</p>
@@ -322,6 +393,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
           <p class="sub">A web-browsing AI agent that carries out plain-English requests on live websites, explains every step, and stops to ask a person when it should.</p>
           <div class="meta"><span><b>Industry capstone</b> sponsored by CCC Intelligent Solutions</span><span><b>Team</b> of five, UIC</span><span><b>When</b> Jan to May 2026</span></div>
           <div class="award"><i aria-hidden="true"></i>Winner, Poster Presentation Competition, UIC College of Business Administration</div>
+          <ul class="chips" aria-label="Tools and methods"><li>Python</li><li>LangGraph</li><li>Claude Sonnet</li><li>Playwright</li><li>Set-of-Mark grounding</li><li>Human-in-the-loop</li></ul>
 
           <div class="split">
             <div class="prose">
@@ -337,7 +409,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
                 <li><b>Oversight.</b> Human-in-the-loop interrupts pause and resume without losing state. Logs, screenshots and narration leave a full record of what the agent did and why.</li>
               </ul>
               <h4>My part</h4>
-              <p>I built the page-readiness Wait mechanism, which checks that elements are actually present before each click, keystroke or screenshot, and I worked on the LangGraph workflow and the human-in-the-loop interrupts. I'm also a co-author of the project's technical paper (unpublished).</p>
+              <p>I co-wrote most of Orion's code: the stateful LangGraph workflow, the Playwright browser tools and the human-in-the-loop interrupts. I built the page-readiness Wait mechanism, which checks that elements are actually present before each click, keystroke or screenshot. I also co-authored the project's technical paper (unpublished).</p>
             </div>
             <figure class="fig">
               <img src="assets/img/orion-architecture.png" width="639" height="592" alt="Flow diagram: user input goes to the LangGraph agent node running Claude Sonnet. If the response contains tool calls, the tools node runs Playwright and the wait mechanism, captures the Set-of-Mark visual state and element map, and returns a tool message to the agent. A human-in-the-loop panel and a CAPTCHA or login check can pause the loop and resume it.">
@@ -348,7 +420,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
           <div class="results" aria-labelledby="orion-res">
             <div class="results-head">
               <h4 id="orion-res">How it did on live websites</h4>
-              <p class="big num">60%<small>21 of 35 tasks, Online-Mind2Web benchmark</small></p>
+              <p class="big num"><span data-count>60%</span><small>21 of 35 Online-Mind2Web tasks, judged by our team</small></p>
             </div>
             <div class="charts">
               <div class="chart">
@@ -370,10 +442,10 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
               </div>
             </div>
             <div class="stats">
-              <div><b class="num">88.8 s</b>average time per task, against a 180 s timeout</div>
-              <div><b class="num">13.5 vs 5.6</b>steps per task, Orion against a person. It checks the page after every action, which costs speed on easy tasks.</div>
+              <div><b class="num" data-count>88.8 s</b>average time per task, against a 180 s timeout</div>
+              <div><b class="num" data-count>13.5 vs 5.6</b>steps per task, Orion against a person. It checks the page after every action, which costs speed on easy tasks.</div>
             </div>
-            <p class="caveat">35 tasks is a small sample, so I read 60% as a starting point, not a ranking. The useful finding was why tasks failed: mostly page timing rather than the model's reasoning. That's what led to the Wait mechanism, and it's why I think reliable agents are as much an engineering problem as a model problem.</p>
+            <p class="caveat">35 tasks is a small sample and our team judged the runs, so I read 60% as a starting point, not a ranking. The useful finding was why tasks failed: mostly page timing rather than the model's reasoning. That's what led to the Wait mechanism, and it's why I think reliable agents are as much an engineering problem as a model problem.</p>
           </div>
 
           <figure class="video">
@@ -387,29 +459,48 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
 
         <article class="case" id="clawback" aria-labelledby="claw-h">
           <h3 id="claw-h">Clawback</h3>
-          <p class="sub">A venture concept that catches late-delivery refunds before the carriers' dispute windows close.</p>
+          <p class="sub">A FinTech venture that catches late-delivery refunds before the carriers' 15-day claim windows close.</p>
           <div class="meta"><span><b>Course</b> Entrepreneurship with AI, UIC</span><span><b>Team</b> of four</span><span><b>When</b> Jan to May 2026</span></div>
+          <ul class="chips" aria-label="Tools and methods"><li>Rules engine</li><li>Unit economics</li><li>Synthetic test data</li><li>Claude and Cursor</li><li>Customer discovery</li></ul>
 
           <div class="split">
             <div class="prose">
+              <h4>The brief</h4>
+              <p>The course asked each team to build a real venture on today's most capable AI models, then report honestly on where those models fell short. Clawback was ours.</p>
               <h4>The problem</h4>
-              <p>UPS and FedEx refund shipping charges on guaranteed services when a package arrives late, but the claim has to be filed within about 15 days. Lean e-commerce finance teams rarely have the time or the tools to spot those deliveries, so the money quietly expires.</p>
-              <h4>The pivot</h4>
-              <p>We started with a broad freight-and-customs audit platform. We used AI as a critic to stress-test four ideas, and it took the broad one apart. We narrowed to one sharp wedge: enforcing SLA refunds before the deadline.</p>
-              <h4>Rules, not a language model, for the money</h4>
-              <p>AI helped turn the UPS and FedEx service guides into rule tables: claim windows, which services qualify, peak-season suspensions and contract overrides. The product itself runs on those explicit rules, with a person reviewing edge cases. No language model decides who is owed money.</p>
-              <h4>The numbers</h4>
-              <p>A hybrid price of $1,000 a month plus 15 to 20 percent of recovered refunds, with a $13,000 minimum annual contract value. Discovery (more than 90 targeted emails and structured interviews with logistics managers) moved our target up to shippers with $10M to $75M in revenue and $2M or more in parcel spend. I contributed to this unit-economics modeling.</p>
-              <h4>What I'd test next</h4>
-              <p>Both carriers currently guarantee only some services, mostly express air, so the refundable pool is smaller than a first model suggests. The next step would be measuring actual recovery on real invoices.</p>
+              <p>UPS and FedEx refund the shipping charge on guaranteed services when a package arrives late, but the claim has to be filed within about 15 days. Roughly 2 to 4 percent of packages miss their promised time, and lean e-commerce finance teams rarely have the tools to catch them, so money they're already owed quietly expires.</p>
+              <h4>Finding the wedge</h4>
+              <p>We started with a broad freight-and-customs audit platform. More than 90 outreach emails to small online sellers brought almost no interviews, and one founder we did speak with had already built late-delivery detection himself with Claude and a virtual assistant. Detection alone wasn't a business. We narrowed to the one step that rewards speed, filing before the deadline, and built Clawback to own the dispute clock.</p>
             </div>
             <div>
               <figure class="fig">
                 <img src="assets/img/clawback-prototype.jpg" width="1835" height="615" alt="Prototype dashboard titled Deadline-Enforced Parcel Refund Enforcement, showing 11 SLA-eligible shipments, $2,049.15 in refunds inside dispute windows, a pricing milestone card and a recovered total of $0.00">
                 <figcaption>The working prototype: upload a shipments CSV, and it flags eligible late deliveries, starts a countdown on each dispute window and drafts a claim packet. It runs entirely in the browser, so shipment data never leaves your machine.</figcaption>
               </figure>
-              <p style="margin-top:16px"><a href="https://parcel-refund-demo.vercel.app">Open the live prototype</a></p>
+              <p style="margin-top:16px"><a href="https://parcel-refund-demo.vercel.app" target="_blank" rel="noopener">Open the live prototype</a> <span class="hint">(try &ldquo;Use Sample Data&rdquo;)</span></p>
             </div>
+          </div>
+
+          <div class="results math" aria-labelledby="claw-math">
+            <div class="results-head">
+              <h4 id="claw-math">The break-even math</h4>
+              <p class="big num"><span data-count>$13K</span><small>minimum revenue per client, per year</small></p>
+            </div>
+            <p class="workings-intro">I worked our price backwards from what it would take to sustain a four-person team, rather than picking a number that sounded right.</p>
+            <dl class="ledger">
+              <div><dt>Revenue to sustain a four-person team</dt><span class="lead" aria-hidden="true"></span><dd data-count>$1,000,000 / yr</dd></div>
+              <div><dt>Clients one or two reviewers can oversee</dt><span class="lead" aria-hidden="true"></span><dd data-count>about 75</dd></div>
+              <div><dt>Revenue needed from each client</dt><span class="lead" aria-hidden="true"></span><dd data-count>&asymp; $13,000 / yr</dd></div>
+              <div class="total"><dt><b>Refunds each client must produce, at a 15% fee</b></dt><span class="lead" aria-hidden="true"></span><dd data-count>&asymp; $87,000 / yr</dd></div>
+            </dl>
+            <p class="caveat">That's where our $13,000 minimum annual contract value comes from, with a hybrid price of $1,000 a month plus 15 to 20 percent of recovered refunds. The same math showed that small sellers could never produce enough refunds, so we moved upmarket to shippers with $10M to $75M in revenue and $2M or more in parcel spend. The question a pilot has to answer: does a typical client really have about $87,000 a year in refunds it's owed?</p>
+          </div>
+
+          <div class="grid2">
+            <div><h4>What I built</h4><p>The backend: CSV ingestion, the SLA rule engine that decides which late deliveries qualify, the 15-day deadline logic and the data layer. With no client data yet, I had Claude generate a 5,000-row synthetic shipment file with a 3 percent eligible rate and edge cases such as weekend deliveries, exception codes and claims near the deadline, so the rule engine could be checked against known answers. I also ran customer outreach and the break-even math.</p></div>
+            <div><h4>Rules, not a language model, for the money</h4><p>AI helped turn the UPS and FedEx service guides into rule tables: claim windows, which services qualify, peak-season suspensions and contract overrides. The product itself runs on those explicit rules, with a person reviewing edge cases. No language model decides who is owed money.</p></div>
+            <div><h4>Where AI helped, and where it didn't</h4><p>My workflow had two steps: Claude wrote a precise spec, then Cursor built it. That produced far better code than asking one tool to do both. But AI also reported our first build as working end to end when it wasn't. I traced the real bug, uploads kept in memory and wiped on every server restart, and we moved them to a JSON-backed store. Since then, I treat &ldquo;it works&rdquo; from an AI as a claim to verify.</p></div>
+            <div><h4>What I'd test next</h4><p>Both carriers guarantee only some services, mostly express air, so the refundable pool is smaller than a first model suggests. Our model also assumes about 70 percent of claims get approved, a figure from public sources rather than real claims. A pilot on real invoices would test both.</p></div>
           </div>
         </article>
 
@@ -481,9 +572,9 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
       <div class="rail"><h2 id="skills-h">Skills and education</h2></div>
       <div class="body">
         <div class="grid3">
-          <div><h4>Build</h4><p>Python, SQL, and LLM agent development with LangGraph, Playwright and the Claude API, including human-in-the-loop controls.</p></div>
+          <div><h4>Build</h4><p>Python, SQL, and LLM agent development with LangGraph, Playwright and the Claude API, including human-in-the-loop controls. AI-assisted development with Claude and Cursor.</p></div>
           <div><h4>Analyze</h4><p>Data analysis, forecasting, and dashboards in Tableau and Preset. Microsoft Excel for modeling and tracking.</p></div>
-          <div><h4>Finance</h4><p>Financial analysis, equity research, portfolio analysis and reconciliation. Preparing for CFA Level I.</p></div>
+          <div><h4>Finance</h4><p>Financial analysis, equity research, portfolio analysis and reconciliation. CFA Level I candidate (February 2027 exam).</p></div>
         </div>
         <div class="edu">
           <div>
@@ -512,14 +603,14 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
           </figure>
           <div class="txt">
             <h4>Badminton</h4>
-            <p>I play competitive badminton. I won the mixed doubles at the UIUC Spring Open in 2026 and the UIC intramural singles title in October 2026, and I've played for UIC's team at the Aeroplane Eastern Collegiate Team Badminton Tournament against schools across the Midwest.</p>
+            <p>I play competitive badminton. I was runner-up in mixed doubles at the UIUC Spring Open in 2026, won the UIC intramural singles title in October 2026, and I've played for UIC's team at the Aeroplane Eastern Collegiate Team Badminton Tournament against schools across the Midwest. I also play cricket, table tennis, volleyball and, lately, pickleball.</p>
             <h4>Reading, then investing</h4>
-            <p>When I started reading seriously, I got through about 25 books in the first year, mostly on business and personal growth. One was about investing. Soon after, I opened a brokerage account and started researching stocks. I still track every position, and every personal expense, in Excel.</p>
+            <p>When I started reading seriously, I got through about two dozen books in a year, mostly on business and personal growth, and started a YouTube channel, Success Mindset with Jeet. One of those books was about investing. Soon after, I opened a brokerage account and started researching stocks. I invest for the long term, and I still track every position, and every personal expense, in Excel.</p>
           </div>
           <div class="wide">
-            <div><h4>Mentoring</h4><p>At Erie Neighborhood House I worked one-on-one with a student on study habits, homework, exams and scholarship applications.</p></div>
+            <div><h4>Mentoring</h4><p>I've tutored math since school. At Erie Neighborhood House I worked one-on-one with a student on study habits, homework, exams and scholarship applications.</p></div>
             <div><h4>The marathon</h4><p>I was up at 4 a.m. to hand out water to Chicago Marathon runners. By the end of the morning I'd set a goal to run it myself in 2028.</p></div>
-            <div><h4>Weekends</h4><p>Most weekends I'm driving somewhere in Wisconsin, Iowa, Michigan or Indiana to hike, explore or try a new kind of food.</p></div>
+            <div><h4>Weekends</h4><p>Most weekends I'm driving somewhere in Wisconsin, Iowa, Michigan or Indiana to hike, explore or try a new kind of food. Once I picked up a rental at O'Hare at 11 a.m., drove to Sister Bay, Wisconsin, and had it back by 3 a.m.: 574 miles in a day.</p></div>
           </div>
           <figure class="ph" style="grid-column:1/-1">
             <img src="assets/img/hike.jpg" width="900" height="1200" alt="Jeet seen from behind, standing on a rocky outcrop above a wooded valley and a lake" loading="lazy" style="aspect-ratio:16/9;object-position:50% 60%">
@@ -538,14 +629,16 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
       </div>
       <ul>
         <li><span>Email</span><a href="mailto:jeet141002@gmail.com">jeet141002@gmail.com</a></li>
-        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/jjeetpatell">linkedin.com/in/jjeetpatell</a></li>
-        <li><span>Live prototype</span><a href="https://parcel-refund-demo.vercel.app">parcel-refund-demo.vercel.app</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/jjeetpatell" target="_blank" rel="noopener">linkedin.com/in/jjeetpatell</a></li>
+        <li><span>Resume</span><a href="assets/Jeetkumar_Patel_Resume.pdf" target="_blank" rel="noopener">Jeetkumar_Patel_Resume.pdf</a></li>
+        <li><span>GitHub</span><a href="https://github.com/jjeetpatell" target="_blank" rel="noopener">github.com/jjeetpatell</a></li>
+        <li><span>Live prototype</span><a href="https://parcel-refund-demo.vercel.app" target="_blank" rel="noopener">parcel-refund-demo.vercel.app</a></li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="site"><div><span>Jeetkumar (Jeet) Patel, Chicago</span><span>Updated November 2026</span></div></footer>
+<footer class="site"><div><span>Jeetkumar (Jeet) Patel, Chicago</span><span>Updated December 2026</span></div></footer>
 
 <script>
 (function(){
@@ -599,6 +692,169 @@ footer.site div{max-width:1180px;margin:0 auto;padding:18px 24px 28px;color:var(
     render(l,n);
     out.textContent=describe(n);
   });
+})();
+</script>
+<script>
+/* Motion layer. Everything here is additive: with this script blocked or
+   failing, the page is complete and fully visible (the head script removes
+   the motion class if this file never reports in). */
+(function(){
+  var root=document.documentElement;
+  var motion=root.classList.contains('motion');
+  var fine=!!(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var raf=window.requestAnimationFrame?window.requestAnimationFrame.bind(window):function(f){return setTimeout(function(){f(Date.now());},16);};
+  function each(list,fn){Array.prototype.forEach.call(list,fn);}
+
+  /* ---- reveal on scroll ---- */
+  var SEL='.hero>div>*,.portrait,.rail,.doc,.case>h3,.case>.sub,.case>.meta,.case>.award,.case>.chips,.split>*,.results,.video,.grid2>div,.job,.also,.grid3>div,.edu>*,.life>*,.contact>div,.contact>ul';
+  var targets=Array.prototype.slice.call(document.querySelectorAll(SEL));
+  targets.forEach(function(el){
+    var sibs=Array.prototype.filter.call(el.parentNode.children,function(c){return targets.indexOf(c)>-1;});
+    el.style.setProperty('--d',Math.min(sibs.indexOf(el),5)*90+'ms');
+  });
+  each(document.querySelectorAll('.ledger'),function(l){each(l.children,function(row,i){row.style.setProperty('--i',i);});});
+  function show(el){el.classList.add('shown');}
+  if(!motion||!('IntersectionObserver' in window)){
+    targets.forEach(show);
+    root.classList.remove('motion');
+    motion=false;
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});
+    },{rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(el){io.observe(el);});
+  }
+  window.__rv=true;
+
+  /* ---- count-ups: the authored text always comes back exactly ---- */
+  function countUp(el){
+    var full=el.getAttribute('data-full');
+    var m=full.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)([\s\S]*)$/);
+    if(!m) return;
+    var pre=m[1],num=m[2],post=m[3];
+    var dec=(num.split('.')[1]||'').length,comma=num.indexOf(',')>-1;
+    var target=parseFloat(num.replace(/,/g,'')),dur=1200,t0=null;
+    function fmt(v){return comma?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):v.toFixed(dec);}
+    el.style.minWidth=el.getBoundingClientRect().width+'px';
+    if(getComputedStyle(el).display==='inline') el.style.display='inline-block';
+    clearTimeout(el._t);
+    el._t=setTimeout(function(){el.textContent=full;},dur+400);
+    function step(ts){
+      if(t0===null) t0=ts;
+      var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=pre+fmt(target*e)+post;
+      if(p<1) raf(step); else {clearTimeout(el._t);el.textContent=full;}
+    }
+    el.textContent=pre+fmt(0)+post;
+    raf(step);
+  }
+  try{
+    var counters=document.querySelectorAll('[data-count]');
+    each(counters,function(el){el.setAttribute('data-full',el.textContent);});
+    if(motion){
+      var cio=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target);}});
+      },{threshold:.6});
+      each(counters,function(el){cio.observe(el);});
+    }
+    document.addEventListener('visibilitychange',function(){
+      each(counters,function(el){clearTimeout(el._t);el.textContent=el.getAttribute('data-full');});
+    });
+  }catch(err){}
+
+  /* ---- progress bar, current section in the nav, timeline ---- */
+  try{
+    var bar=document.querySelector('.progress');
+    var links=Array.prototype.slice.call(document.querySelectorAll('.bar nav a[href^="#"]'));
+    var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+    var path=document.querySelector('.path');
+    var items=path?Array.prototype.slice.call(path.children):[];
+    var ticking=false;
+    function update(){
+      ticking=false;
+      var doc=document.documentElement,vh=window.innerHeight;
+      var y=window.pageYOffset||doc.scrollTop,h=doc.scrollHeight-vh;
+      if(bar) bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+      var cur=-1;
+      secs.forEach(function(sec,i){if(sec&&sec.getBoundingClientRect().top<vh*.4) cur=i;});
+      if(h>0&&h-y<4) cur=secs.length-1;
+      links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+      if(path&&motion){
+        var r=path.getBoundingClientRect();
+        var p=Math.max(0,Math.min(1,(vh*.72-r.top)/r.height));
+        path.style.setProperty('--draw',p.toFixed(3));
+        items.forEach(function(li){li.classList.toggle('lit',p>=li.offsetTop/path.offsetHeight+.02||p>=.999);});
+      }
+    }
+    function onScroll(){if(!ticking){ticking=true;raf(update);}}
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    update();
+  }catch(err){}
+
+  if(!(fine&&motion)) return;
+
+  /* ---- custom cursor ---- */
+  try{
+    var dot=document.createElement('div'),ring=document.createElement('div');
+    dot.className='cur-dot';ring.className='cur-ring';
+    dot.setAttribute('aria-hidden','true');ring.setAttribute('aria-hidden','true');
+    document.body.appendChild(dot);document.body.appendChild(ring);
+    var mx=-100,my=-100,rx=-100,ry=-100,seen=false;
+    window.addEventListener('mousemove',function(e){
+      mx=e.clientX;my=e.clientY;
+      if(!seen){seen=true;rx=mx;ry=my;root.classList.add('cursor-on');}
+      root.classList.remove('cur-out');
+      var t=e.target&&e.target.closest?e.target:null;
+      var overVideo=!!(t&&t.closest('video'));
+      var overLink=!overVideo&&!!(t&&t.closest('a,button'));
+      var overText=!overLink&&!overVideo&&!!(t&&t.closest('p,h1,h2,h3,h4,h5,li,dt,dd,figcaption,blockquote'));
+      ring.classList.toggle('is-link',overLink);
+      ring.classList.toggle('is-text',overText);
+      dot.classList.toggle('is-text',overText);
+      root.classList.toggle('cur-hide',overVideo);
+    },{passive:true});
+    document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&!e.toElement) root.classList.add('cur-out');});
+    (function loop(){
+      rx+=(mx-rx)*.16;ry+=(my-ry)*.16;
+      dot.style.transform='translate3d('+mx+'px,'+my+'px,0)';
+      ring.style.transform='translate3d('+rx+'px,'+ry+'px,0)';
+      raf(loop);
+    })();
+  }catch(err){}
+
+  /* ---- buttons lean toward the pointer ---- */
+  try{
+    each(document.querySelectorAll('.hero .links .btn,#newPlate'),function(b){
+      b.addEventListener('mousemove',function(e){
+        var r=b.getBoundingClientRect();
+        b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)';
+      });
+      b.addEventListener('mouseleave',function(){
+        b.style.transition='transform .45s cubic-bezier(.2,1.3,.4,1),background .2s,color .2s,border-color .2s';
+        b.style.transform='';
+        setTimeout(function(){b.style.transition='';},470);
+      });
+    });
+  }catch(err){}
+
+  /* ---- the plate tilts toward the pointer ---- */
+  try{
+    var plate=document.getElementById('plate'),wrap=document.querySelector('.plate-wrap');
+    if(plate&&wrap){
+      var g=document.createElement('i');g.className='glare';g.setAttribute('aria-hidden','true');plate.appendChild(g);
+      wrap.addEventListener('mousemove',function(e){
+        var r=plate.getBoundingClientRect();
+        var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+        var cx=Math.max(-1,Math.min(1,px*2-1)),cy=Math.max(-1,Math.min(1,py*2-1));
+        plate.style.transform='perspective(800px) rotateX('+(-cy*7).toFixed(2)+'deg) rotateY('+(cx*9).toFixed(2)+'deg)';
+        plate.style.setProperty('--gx',(px*100).toFixed(1)+'%');
+        plate.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+        plate.classList.add('lit');
+      });
+      wrap.addEventListener('mouseleave',function(){plate.style.transform='';plate.classList.remove('lit');});
+    }
+  }catch(err){}
 })();
 </script>
 </body>
